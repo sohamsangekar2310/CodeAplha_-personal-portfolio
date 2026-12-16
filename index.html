@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soham| Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="#home" class="logo">Soham</a>
+  <button id="menu" aria-label="Open menu">☰</button>
+  <nav>
+    <a href="#home" class="on">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home">
+  <div class="photo"><img src="photo.png" alt="Portrait of Alex" onerror="this.remove()"></div>
+  <div>
+    <h1>Hi, It’s <span>Soham</span></h1>
+    <div class="role">I’m a <span id="typed">Frontend Developer</span></div>
+    <p>I build clean, responsive and user-friendly websites with HTML, CSS and JavaScript.</p>
+    <div class="social">
+      <a href="https://linkedin.com/" aria-label="LinkedIn">in</a>
+      <a href="https://github.com/" aria-label="GitHub">GH</a>
+      <a href="https://x.com/" aria-label="X">X</a>
+      <a href="https://instagram.com/" aria-label="Instagram">IG</a>
+    </div>
+    <a href="#contact" class="btn">Hire me</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About me</h2>
+  <p class="intro">I’m a frontend developer who enjoys turning designs into fast, accessible web pages. I focus on neat code, layouts that work on every screen and small details that make a site pleasant to use. I’m always learning new tools.</p>
+  <div class="grid">
+    <div class="box"><h3>Responsive websites</h3><p>Layouts that look good on phones, tablets and desktops.</p></div>
+    <div class="box"><h3>UI development</h3><p>Turning designs into working pages with smooth interactions.</p></div>
+    <div class="box"><h3>Website improvements</h3><p>Fixing bugs, speeding up pages and improving accessibility.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skill">HTML<div><i style="width:90%"></i></div></div>
+  <div class="skill">CSS<div><i style="width:85%"></i></div></div>
+  <div class="skill">JavaScript<div><i style="width:70%"></i></div></div>
+  <div class="skill">Responsive design<div><i style="width:85%"></i></div></div>
+  <div class="skill">React (learning)<div><i style="width:50%"></i></div></div>
+  <div class="skill">Git and GitHub<div><i style="width:70%"></i></div></div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <a class="box" href="#"><h3>Portfolio website</h3><p>This responsive site, built with HTML, CSS and JavaScript.</p><small>View project</small></a>
+    <a class="box" href="#"><h3>To-do list app</h3><p>Add, complete and delete tasks, saved in the browser.</p><small>View project</small></a>
+    <a class="box" href="#"><h3>Weather app</h3><p>Search a city and see its current weather using an API.</p><small>View project</small></a>
+  </div>
+</section>
+
+<section id="resume">
+  <h2>Resume</h2>
+  <div class="grid cv">
+    <div><h3>Education</h3>
+  <div class="timeline">
+    <div><small>2025 – 2028</small><h3>BCS</h3><p>Vivekanand College</p></div>
+    <div><small>2026</small><h3>Web development course</h3><p>Vivekanand College</p></div>
+  </div>
+    </div>
+    <div><h3>Experience</h3>
+  <div class="timeline">
+    <div><small>2026 – Present</small><h3>Frontend developer At Code Alpha (personal projects)</h3><p>Building and publishing websites to practise my skills.</p></div>
+    <div><small>11/2026 – 12/2026</small><h3>Web Development</h3><p>Skill Nexis</p></div>
+  </div>
+    </div>
+  </div>
+  <a href="resume.pdf" download class="btn">Download resume</a>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <form id="form">
+    <input name="name" placeholder="Your name" aria-label="Your name" required>
+    <textarea name="message" rows="5" placeholder="Tell me about your project" aria-label="Message" required></textarea>
+    <button class="btn">Send email</button>
+  </form>
+</section>
+
+<footer>© 2026 Soham</footer>
+
+<script>
+const EMAIL = "sohamsangekar2310@gamil.com";
+const roles = ["Frontend Developer", "Web Designer", "UI Builder"];
+const typed = document.getElementById("typed");
+let r = 0, n = roles[0].length, del = true;
+
+function type() {
+  n += del ? -1 : 1;
+  typed.textContent = roles[r].slice(0, n);
+  let wait = del ? 50 : 100;
+  if (!del && n === roles[r].length) { del = true; wait = 1600; }
+  else if (del && n === 0) { del = false; r = (r + 1) % roles.length; }
+  setTimeout(type, wait);
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(type, 1600);
+
+const nav = document.querySelector("nav");
+document.getElementById("menu").onclick = () => nav.classList.toggle("open");
+nav.onclick = () => nav.classList.remove("open");
+
+const links = [...nav.children];
+addEventListener("scroll", () => {
+  let current = "home";
+  document.querySelectorAll("section").forEach(s => {
+    if (s.getBoundingClientRect().top < innerHeight / 2) current = s.id;
+  });
+  if (innerHeight + scrollY >= document.body.scrollHeight - 5) current = "contact";
+  links.forEach(a => a.classList.toggle("on", a.hash === "#" + current));
+});
+
+document.getElementById("form").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Project from " + f.get("name"))}&body=${encodeURIComponent(f.get("message"))}`;
+};
+
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("show"); seen.unobserve(e.target); }
+}), { threshold: 0.15 });
+document.querySelectorAll("section").forEach(s => seen.observe(s));
+</script>
+</body>
+</html>
